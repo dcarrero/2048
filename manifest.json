@@ -1,0 +1,12 @@
+{
+  "name": "2048 Minimal",
+  "short_name": "2048",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f6f6f6",
+  "theme_color": "#6b8afd",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

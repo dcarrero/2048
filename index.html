@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>2048 — Minimal</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <img src="./icons/icon-64.png" alt="" class="logo" width="40" height="40" />
+          <h1 data-i18n="title">2048 — Juego Minimalista</h1>
+        </div>
+        <div class="lang-wrap">
+          <label for="lang" class="visually-hidden" data-i18n="languageLabel">Idioma</label>
+          <select id="lang" aria-label="Idioma">
+          <option value="es" selected>Español</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="sv">Svenska</option>
+          <option value="no">Norsk</option>
+          <option value="ru">Русский</option>
+          <option value="ro">Română</option>
+          <option value="ko">한국어</option>
+          <option value="ja">日本語</option>
+          <option value="zh">中文</option>
+          </select>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="newGame" class="btn act-new" data-i18n="newGame">Nueva partida</button>
+        <button id="undo" class="btn secondary act-undo" data-i18n="undo">Deshacer</button>
+        <button id="continueBtn" class="btn success act-cont" data-i18n="continue" hidden>Continuar</button>
+        <label class="switch sw-theme">
+          <input type="checkbox" id="themeToggle" />
+          <span class="slider"></span>
+          <span class="switch-label" data-i18n="theme">Tema</span>
+        </label>
+
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="hud">
+        <div class="score">
+          <span class="label" data-i18n="score">Puntuación</span>
+          <span id="score">0</span>
+        </div>
+        <div class="score">
+          <span class="label" data-i18n="best">Mejor</span>
+          <span id="best">0</span>
+        </div>
+      </section>
+
+      <section class="board-wrapper">
+        <div id="board" class="board" role="grid" aria-label="2048">
+          <!-- 16 cells will be rendered by JS -->
+        </div>
+        <div id="message" class="message" aria-live="polite"></div>
+      </section>
+
+      <section class="share-bar" aria-label="Compartir">
+        <button id="share" class="btn secondary icon" aria-label="Compartir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/>
+            <path d="M12 16V4"/>
+            <path d="M8 8l4-4 4 4"/>
+          </svg>
+          <span class="visually-hidden">Compartir</span>
+        </button>
+        <button id="shareX" class="btn secondary icon" aria-label="Compartir en X">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4l16 16M20 4L4 20"/>
+          </svg>
+          <span class="visually-hidden">X</span>
+        </button>
+        <button id="shareFB" class="btn secondary icon" aria-label="Compartir en Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22 12.06C22 6.53 17.52 2 12 2S2 6.53 2 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H8.08v-2.9h2.36V9.83c0-2.33 1.39-3.62 3.52-3.62.72 0 1.47.13 2.19.24v2.4h-1.24c-1.22 0-1.6.76-1.6 1.53v1.84h2.72l-.44 2.9h-2.28v7.03C18.34 21.25 22 17.08 22 12.06z"/>
+          </svg>
+          <span class="visually-hidden">Facebook</span>
+        </button>
+        <button id="shareLI" class="btn secondary icon" aria-label="Compartir en LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.94 9.5h2.83v9H6.94v-9zM8.35 7.5a1.65 1.65 0 1 0 0-3.3 1.65 1.65 0 0 0 0 3.3zM11.94 9.5h2.71v1.23c.39-.76 1.66-1.48 2.96-1.48 3.02 0 4.39 1.87 4.39 5.02V18.5h-2.83v-3.88c0-1.75-.66-2.73-2.05-2.73-1.19 0-1.9.8-2.22 1.58-.11.26-.14.61-.14.97v4.06h-2.82v-9z"/>
+          </svg>
+          <span class="visually-hidden">LinkedIn</span>
+        </button>
+      </section>
+
+      <section class="instructions">
+        <h2 data-i18n="howToTitle">Cómo se juega</h2>
+        <p data-i18n="howToBody">
+          Desliza (móvil) o usa las flechas (PC) para mover las fichas.
+          Cuando dos fichas con el mismo número se tocan, se fusionan en una.
+          Llega a 2048. Puedes reiniciar en cualquier momento.
+        </p>
+        <h3 data-i18n="whatIsTitle">¿Qué es 2048?</h3>
+        <p data-i18n="whatIsBody">
+          2048 es un rompecabezas de tablero 4×4 creado por Gabriele Cirulli en 2014.
+          Combina números potencias de 2 para alcanzar la ficha 2048.
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>
+        © 1995-2025 : 2048 by <a href="https://colorvivo.com" target="_blank" rel="noopener">Color Vivo Internet</a> — <a href="https://github.com/dcarrero/2048" target="_blank" rel="noopener"><svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56l-.02-2.2c-3.2.69-3.87-1.37-3.87-1.37-.53-1.36-1.29-1.73-1.29-1.73-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.26 3.4.96.11-.76.41-1.26.74-1.55-2.55-.29-5.23-1.28-5.23-5.67 0-1.25.45-2.27 1.2-3.07-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.17a11.1 11.1 0 0 1 5.83 0c2.22-1.48 3.2-1.17 3.2-1.17.63 1.6.23 2.78.11 3.07.75.8 1.2 1.82 1.2 3.07 0 4.4-2.69 5.38-5.25 5.66.42.36.8 1.07.8 2.16l-.02 3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Código fuente en Github</a>.<br>
+        Infraestructura cloud alojada en <a href="https://www.stackscale.com" target="_blank" rel="noopener">Stackscale</a>.<br>
+        Conoce la <a href="https://noticias.ai" target="_blank" rel="noopener">actualidad y Noticias de Inteligencia Artificial</a>.<br>
+        Este juego funciona 100% en tu ordenador local también sin conexión.
+      </small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
